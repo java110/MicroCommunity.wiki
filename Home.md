@@ -1,26 +1,3 @@
-中心服务测试文档v0.1
-（release日期2018年）
-
-
-编 写	jack wu	编写 时间	2018-04-17
-审 核	审批人（职务）	审核 时间	yyyy-mm-dd
-文档版本	v0.1 
-
-java110团队版权所有
-文档中的全部内容属java110团队所有，
-未经允许，不可全部或部分发表、复制、使用于任何目的。
-
-
-文档修订摘要
-
-日期	修订号	描述	著者	审阅者	 日期
-2018/04/17	0.1	文档初稿创建	 		
-				
-
-一、系统安装
-1、安装MySQL
-自行搜索安装步骤，这里不做说明。
-2、创建表
 --c_orders
 
 create table c_orders(
@@ -75,6 +52,14 @@ create table c_status(
     description varchar(200) comment '描述',
     create_time timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间'
 );
+
+insert into c_status(status_cd,name,description) values('1','无效的，不在用的','无效的，不在用的');
+insert into c_status(status_cd,name,description) values('0','有效的，在用的','有效的，在用的');
+insert into c_status(status_cd,name,description) values('S','保存成功','保存成功');
+insert into c_status(status_cd,name,description) values('D','作废订单','作废订单');
+insert into c_status(status_cd,name,description) values('E','错误订单','错误订单');
+insert into c_status(status_cd,name,description) values('NE','通知错误订单','通知错误订单');
+insert into c_status(status_cd,name,description) values('C','错误订单','错误订单');
 
 --c_order_type
 
@@ -147,8 +132,17 @@ create table c_mapping(
     value varchar(100) not null comment 'value',
     remark varchar(200) comment '描述',
     create_time timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-    status_cd varchar(2) not null comment '数据状态，详细参考c_status表，0在用，1失效'
+    status_cd varchar(2) not null default '0' comment '数据状态，详细参考c_status表，0在用，1失效'
 );
+
+insert c_mapping(domain,name,key,value,remark) values('DOMAIN.COMMON','日志开关','LOG_ON_OFF','ON','日志开关')
+insert c_mapping(domain,name,key,value,remark) values('DOMAIN.COMMON','耗时开关','COST_TIME_ON_OFF','ON','耗时开关')
+insert c_mapping(domain,name,key,value,remark) values('DOMAIN.COMMON','规则开关','RULE_ON_OFF','OFF','规则开关')
+insert c_mapping(domain,name,key,value,remark) values('DOMAIN.COMMON','不调规则服务的订单类型','NO_NEED_RULE_VALDATE_ORDER','Q','不调规则服务的订单类型')
+insert c_mapping(domain,name,key,value,remark) values('DOMAIN.COMMON','不保存订单信息','NO_SAVE_ORDER','Q','不保存订单信息')
+insert c_mapping(domain,name,key,value,remark) values('DOMAIN.COMMON','不用调用 下游系统的配置','NO_INVOKE_BUSINESS_SYSTEM','Q','不用调用 下游系统的配置(一般不存在这种情况，这里主要是在没有下游系统的情况下测试中心服务用)')
+insert c_mapping(domain,name,key,value,remark) values('DOMAIN.COMMON','不用调用 作废下游系统的配置','NO_INVALID_BUSINESS_SYSTEM','Q','不用调用 作废下游系统的配置 (一般不存在这种情况，这里主要是在没有下游系统的情况下测试中心服务用)')
+insert c_mapping(domain,name,key,value,remark) values('DOMAIN.COMMON','需要调用服务生成各个ID','NEED_INVOKE_SERVICE_GENERATE_ID','OFF','需要调用服务生成各个ID')
 
 -- c_app
 create table c_app(
@@ -163,6 +157,5 @@ create table c_app(
     status_cd varchar(2) not null comment '数据状态，详细参考c_status表，0在用，1失效'
 );
 
-二、测试场景
-三、使用说明
+
 
