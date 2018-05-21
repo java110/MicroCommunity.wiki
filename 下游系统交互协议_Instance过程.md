@@ -4,35 +4,26 @@
 
 {
 
-"orders": {
+  "orders": {
 
-"transactionId": "100000000020180409224736000001",
+    "transactionId": "100000000020180409224736000001",
 
-"requestTime": "20180409224736",
+    "requestTime": "20180409224736",
 
-"orderTypeCd":"订单类型,查询,受理",
+    "orderTypeCd":"订单类型,查询,受理",
 
-"dataFlowId":"20020180000001",
+    "dataFlowId":"20020180000001",
 
-"businessType":"I"
+    "businessType":"I"
 
-},
+  },
+  "business": {
 
-"business": {
+    "bId":"12345678",
 
-"bId":"12345678",
+    "serviceCode": "save.user.userInfo"
 
-"serviceCode": "save.user.userInfo",
-
-"serviceName": "用户信息保存",
-
-"remark": "备注",
-
-"datas": {
-
-}
-
-}
+  }
 
 }
 
@@ -40,18 +31,25 @@
 
 {//这个是相应的业务系统返回的结果，（受理为空，查询时不为空）
 
-"response": {
+  "transactionId": "100000000020180409224736000001",
 
-"code": "1999",
+  "responseTime": "20180409224736",
 
-"message": "具体值"
+  "businessType":"I",
 
-},
+  "bId":"12345678",
 
-"businessType":"B",
+  "orderTypeCd":"",
 
-"bId":"12345678"
+  "dataFlowId":"",
 
-//相应内容
+  "response": {
 
+    "code": "1999",
+
+    "message": "具体值"
+
+  }
+
+  //相应内容
 }
