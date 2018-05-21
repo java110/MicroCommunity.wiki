@@ -46,6 +46,8 @@
 
   "dataFlowId":"",
 
+  "serviceCode":"",
+
   "response": {
 
     "code": "1999",
