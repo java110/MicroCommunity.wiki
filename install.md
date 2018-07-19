@@ -1,0 +1,99 @@
+# 安装部署
+
+## docker 安装（推荐）
+
+下载代码
+
+```
+  git clone https://github.com/java110/MicroCommunity.git
+```
+
+![下载代码](images/git_code.jpg)
+
+
+1. mysql 安装
+
+切换目录到
+
+```
+
+cd MicroCommunity/java110-config/docker/mysql
+
+docker build -t java110/docker-mysql .
+
+```
+![mysql](images/mysql_01.jpg)
+
+```
+  docker run -ti --name mysql_test -e MYSQL_ROOT_PASSWORD=123456 -p3306:3306 -idt java110/docker-mysql:latest
+
+  docker logs -f mysql_test
+
+```
+出现如下图安装成功
+
+![mysql安装成功](images/mysql_02.jpg)
+
+用工具登录 如下图：
+
+![mysql_login](images/mysql_03.jpg)
+
+![mysql_login](images/mysql_04.jpg)
+
+安装完成
+
+2. redis 安装
+
+```
+docker pull redis
+docker run -ti --name redis_test -p6379:6379 -idt redis:latest
+docker logs -f redis_test
+```
+![redis download](images/redis_01.jpg)
+![redis install complate](images/redis_02.jpg)
+
+3. zookeeper 安装
+
+```
+docker pull zookeeper
+docker run -ti --name zookeeper_test -p2181:2181 -idt zookeeper:latest
+docker logs -f zookeeper_test
+```
+![zookeeper_download](images/zookeeper_01.jpg)
+![zookeeper install complate](images/zookeeper_02.jpg)
+
+4. kafka 安装
+
+```
+docker pull wurstmeister/kafka
+docker run --name kafka_test -e HOST_IP=135.192.86.200 -e KAFKA_ADVERTISED_PORT=9092 -e KAFKA_BROKER_ID=1 -e ZK=zk -p 9092 --link zookeeper_test:zk -t wurstmeister/kafka
+docker logs -f kafka_test
+```
+
+5. 编译代码
+
+修改 MicroCommunity/XXService/src/main/resources 下的application-dev(开发环境) application-prod(生产环境) application-test(测试环境) 中的数据库地址 kafka地址 zookeeper地址 redis地址等
+
+XXService 代表 CenterService，CodeService，CommentService，ConsoleService，ShopService,StoreService,UserService 等
+
+```
+mvn clean install
+```
+![mvn code](images/code_01.jpg)
+
+第一次编译需要下载jar 时间有点长
+
+6. 启动eureka 服务
+
+```
+  cd MicroCommunity/eureka/docker
+  chmod u+x onStart.sh
+  sh onStart.sh
+```
+![eureka 启动](images/eureka_01.jpg)
+![eureka 启动](images/eureka_02.jpg)
+![eureka 启动](images/eureka_03.jpg)
+
+7. 编码生成服务
+
+## 普通安装
