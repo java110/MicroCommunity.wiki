@@ -65,7 +65,7 @@ docker logs -f zookeeper_test
 
 ```
 docker pull wurstmeister/kafka
-docker run --name kafka_test -e HOST_IP=localhost -e KAFKA_ADVERTISED_PORT=9092 -e KAFKA_BROKER_ID=1 -e KAFKA_ZOOKEEPER_CONNECT=192.168.31.199:2181 -e KAFKA_ADVERTISED_HOST_NAME=localhost -e ZK=zk -p 9092 --link zookeeper_test:zk -ti wurstmeister/kafka
+docker run --name kafka_test -e HOST_IP=localhost -e KAFKA_ADVERTISED_PORT=9092 -e KAFKA_BROKER_ID=1 -e KAFKA_ZOOKEEPER_CONNECT=192.168.31.199:2181 -e KAFKA_ADVERTISED_HOST_NAME=localhost -e ZK=zk -p 9092 --link zookeeper_test:zk -tdi wurstmeister/kafka
 docker logs -f kafka_test
 ```
 ![kafka install](images/kafka_01.jpg)
@@ -105,7 +105,7 @@ sudo service docker restart
 ```
 退出后重新进入
 
-7. 编码生成服务
+7. 编码生成服务（CodeService）
 
 ```
   cd MicroCommunity/CodeService/docker
@@ -113,7 +113,9 @@ sudo service docker restart
   sh onStart.sh
 ```
 
-8. 中心服务
+![code install](images/code_01.jpg)
+
+8. 中心服务(CenterService)
 
 ```
   cd MicroCommunity/CenterService/docker
@@ -123,5 +125,65 @@ sudo service docker restart
 
 ![中心服务](images/center_01.jpg)
 ![中心服务](images/center_02.jpg)
+
+9. 评论服务(CommentService)
+
+```
+  cd MicroCommunity/CommentService/docker
+  chmod u+x onStart.sh
+  sh onStart.sh
+```
+
+![评论服务](images/comment_01.jpg)
+![评论服务](images/comment_02.jpg)
+
+10. 控制服务(ConsoleService)
+
+```
+  cd MicroCommunity/ConsoleService/docker
+  chmod u+x onStart.sh
+  sh onStart.sh
+```
+
+![控制服务](images/console_01.jpg)
+
+11. 商品服务(ShopService)
+
+```
+  cd MicroCommunity/ShopService/docker
+  chmod u+x onStart.sh
+  sh onStart.sh
+```
+
+![商品服务](images/shop_01.jpg)
+
+12. 商户服务(StoreService)
+
+```
+  cd MicroCommunity/StoreService/docker
+  chmod u+x onStart.sh
+  sh onStart.sh
+```
+
+![商户服务](images/store_01.jpg)
+
+13. 用户服务(UserService)
+
+```
+  cd MicroCommunity/UserService/docker
+  chmod u+x onStart.sh
+  sh onStart.sh
+```
+
+![用户服务](images/user_01.jpg)
+
+目前为止全部启动完成
+
+![启动完成](images/all.jpg)
+
+
+
+
+
 
 ## 普通安装
