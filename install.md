@@ -181,6 +181,8 @@ sudo service docker restart
 
 ![启动完成](images/all.jpg)
 
+![docker](images/docker_all.jpg)
+
 
 
 
