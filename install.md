@@ -1,4 +1,3 @@
-# 安装部署
 
 ## docker 安装（推荐）
 
@@ -66,9 +65,12 @@ docker logs -f zookeeper_test
 
 ```
 docker pull wurstmeister/kafka
-docker run --name kafka_test -e HOST_IP=135.192.86.200 -e KAFKA_ADVERTISED_PORT=9092 -e KAFKA_BROKER_ID=1 -e ZK=zk -p 9092 --link zookeeper_test:zk -t wurstmeister/kafka
+docker run --name kafka_test -e HOST_IP=localhost -e KAFKA_ADVERTISED_PORT=9092 -e KAFKA_BROKER_ID=1 -e KAFKA_ZOOKEEPER_CONNECT=192.168.31.199:2181 -e KAFKA_ADVERTISED_HOST_NAME=localhost -e ZK=zk -p 9092 --link zookeeper_test:zk -ti wurstmeister/kafka
 docker logs -f kafka_test
 ```
+![kafka install](images/kafka_01.jpg)
+
+注意 KAFKA_ZOOKEEPER_CONNECT=192.168.31.199:2181 换成自己主机的IP端口
 
 5. 编译代码
 
@@ -94,6 +96,32 @@ mvn clean install
 ![eureka 启动](images/eureka_02.jpg)
 ![eureka 启动](images/eureka_03.jpg)
 
+注意：如果报 Cannot connect to the Docker daemon. Is the docker daemon running on this host?错，执行
+下面代码
+
+```
+sudo gpasswd -a ${USER} docker
+sudo service docker restart
+```
+退出后重新进入
+
 7. 编码生成服务
+
+```
+  cd MicroCommunity/CodeService/docker
+  chmod u+x onStart.sh
+  sh onStart.sh
+```
+
+8. 中心服务
+
+```
+  cd MicroCommunity/CenterService/docker
+  chmod u+x onStart.sh
+  sh onStart.sh
+```
+
+![中心服务](images/center_01.jpg)
+![中心服务](images/center_02.jpg)
 
 ## 普通安装
