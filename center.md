@@ -1,0 +1,212 @@
+### 变更历史
+版本|变更内容|变更时间|变更人员
+- | :-: | :-: | :-: | :-: | -:
+v0.01|初稿|2018-07-24|wuxw
+
+### 协议说明
+1. 协议结构
+
+父元素名称|参数名称|约束|类型|长度|描述|取值说明
+ :-: | :-: | :-: | :-: | :-: | -::- | :-:
+-|orders|1|Object|-|订单节点|-
+-|business|1|Array|-|业务节点|-
+
+2. 订单节点结构
+
+父元素名称|参数名称|约束|类型|长度|描述|取值说明
+ :-: | :-: | :-: | :-: | :-: | -::- | :-:
+-|orders|1|Object|-|订单节点|-
+orders|appId|1|String|10|系统ID|由中心服务提供
+orders|transactionId|1|String|30|交互流水|appId+'00'+YYYYMMDD+10序列
+orders|userId|1|String|30|用户ID|已有用户ID
+orders|orderTypeCd|1|String|4|订单类型|查看订单类型说明
+orders|requestTime|1|String|14|请求时间|YYYYMMDDhhmmss
+orders|remark|1|String|200|备注|备注
+orders|sign|?|String|64|签名|查看加密说明
+orders|attrs|?|Array|-|订单属性|-
+
+3. 业务节点结构
+
+### 订单类型说明
+
+订单类型|说明
+:-:|:-:
+Q|查询类
+
+### 加密说明
+1. 请求sign说明
+
+外系统请求centerService 服务时，sign 的生成：
+```
+inStr = transactionId + appId+business（内容）+security_code(系统分配);
+DigestUtils.md5Hex(inStr.getBytes("UTF-8"));
+```
+
+2. CenterService服务返回时 sign生成：
+
+```
+inStr = transactionId + responseTime+business（内容）+security_code(系统分配);
+DigestUtils.md5Hex(inStr.getBytes("UTF-8"));
+```
+注意：当传入AppId 不正确，或者请求报文解密失败的情况下，返回sign 不做加密处理，其值为空
+
+3. 请求报文加密：
+
+如果http post 请求时header 中有 ENCRYPT 并且值为ON，时启用密文传输方式，即请求报文和返回报文都为密文，如果没有 ENCRYPT 或 值不为ON 则明文传输。
+加密代码参考：
+```
+/**
+ * 加密
+ * @param data
+ * @param publicKey
+ * @param keySize
+ * @return
+ * @throws Exception
+ */
+public static byte[] encrypt(byte[] data, PublicKey publicKey, int keySize)
+        throws Exception
+{
+    Cipher cipher = Cipher.getInstance("RSA/ECB/PKCS1PADDING", "BC");
+    cipher.init(Cipher.ENCRYPT_MODE, publicKey);
+
+    int blockSize = (keySize >> 3) - 11;
+
+    int inputLen = data.length;
+    ByteArrayOutputStream out = new ByteArrayOutputStream();
+    int offSet = 0;
+    int i = 0;
+    while (inputLen - offSet > 0) {
+        byte[] buf;
+        if (inputLen - offSet > blockSize) {
+            buf = cipher.doFinal(data, offSet, blockSize);
+        }else {
+            buf = cipher.doFinal(data, offSet, inputLen - offSet);
+        }
+        out.write(buf, 0, buf.length);
+        ++i;
+        offSet = i * blockSize;
+    }
+    byte[] result = out.toByteArray();
+
+    return result;
+}
+
+/**
+ * 加载公钥
+ * @param keyData
+ * @return
+ * @throws Exception
+ */
+public static PublicKey loadPubKey(String keyData)
+        throws Exception
+{
+    return loadPemPublicKey(keyData, "RSA");
+}
+
+/**
+ * 加载公钥
+ * @param privateKeyPem
+ * @param algorithm
+ * @return
+ * @throws Exception
+ */
+public static PrivateKey loadPrivateKeyPkcs8(String privateKeyPem, String algorithm)
+        throws Exception
+{
+    String privateKeyData = privateKeyPem.replace("-----BEGIN PRIVATE KEY-----", "");
+    privateKeyData = privateKeyData.replace("-----END PRIVATE KEY-----", "");
+    privateKeyData = privateKeyData.replace("\n", "");
+    privateKeyData = privateKeyData.replace("\r", "");
+
+    byte[] decoded = Base64.getDecoder().decode(privateKeyData.getBytes());
+
+    PKCS8EncodedKeySpec pkcs8KeySpec = new PKCS8EncodedKeySpec(decoded);
+    KeyFactory keyFactory = KeyFactory.getInstance(algorithm);
+
+    return keyFactory.generatePrivate(pkcs8KeySpec);
+}
+//加密
+reqJson = new String(encrypt(resJson.getBytes("UTF-8"), loadPubKey(“公钥”)
+        , 2048)),"UTF-8");
+```
+
+其中 keySize 如果设置要重新设置则 http post header 中传ENCRYPT_KEY_SIZE来设置 不传则去默认值，默认值配置在映射表中，key为 KEY_DEFAULT_DECRYPT_KEY_SIZE
+
+4. 返回报文解密
+
+如果http post 请求时header 中有 ENCRYPT 并且值为ON，时启用密文传输方式。
+解密代码参考
+
+```
+/**
+ * 解密
+ * @param data
+ * @param privateKey
+ * @param keySize
+ * @return
+ * @throws Exception
+ */
+public static byte[] decrypt(byte[] data, PrivateKey privateKey, int keySize)
+        throws Exception
+{
+    Cipher cipher = Cipher.getInstance("RSA/ECB/PKCS1PADDING", "BC");
+    cipher.init(Cipher.DECRYPT_MODE, privateKey);
+    int blockSize = keySize >> 3;
+
+    ByteArrayInputStream byteArrayInputStream = new ByteArrayInputStream(data);
+    ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+
+    byte[] buf = new byte[blockSize];
+    int len = 0;
+    while ((len = byteArrayInputStream.read(buf)) > 0) {
+        byteArrayOutputStream.write(cipher.doFinal(buf, 0, len));
+    }
+
+    return byteArrayOutputStream.toByteArray();
+}
+/**
+ * 加载私钥
+
+ * @param keyData
+ * @return
+ * @throws Exception
+ */
+public static PrivateKey loadPrivateKey(String keyData) throws Exception {
+    return loadPrivateKeyPkcs8(keyData, "RSA");
+}
+/**
+ * 加载私钥
+ * @param privateKeyPem
+ * @param algorithm
+ * @return
+ * @throws Exception
+ */
+public static PrivateKey loadPrivateKeyPkcs8(String privateKeyPem, String algorithm)
+        throws Exception
+{
+    String privateKeyData = privateKeyPem.replace("-----BEGIN PRIVATE KEY-----", "");
+    privateKeyData = privateKeyData.replace("-----END PRIVATE KEY-----", "");
+    privateKeyData = privateKeyData.replace("\n", "");
+    privateKeyData = privateKeyData.replace("\r", "");
+
+    byte[] decoded = Base64.getDecoder().decode(privateKeyData.getBytes());
+
+    PKCS8EncodedKeySpec pkcs8KeySpec = new PKCS8EncodedKeySpec(decoded);
+    KeyFactory keyFactory = KeyFactory.getInstance(algorithm);
+
+    return keyFactory.generatePrivate(pkcs8KeySpec);
+}
+//解密
+resJson = new String(decrypt(reqJson.getBytes("UTF-8"), “私钥”
+        , 2048)),"UTF-8");
+```
+<font color=red size=4 face="黑体">说明：加密和解密的公钥和私钥，由centerService提供。</font>
+
+### 状态说明
+
+状态编码|说明
+:-:|:-:
+0000|成功
+1999|未知失败
+1998|系统内部错误
+1997|调用下游系统超时

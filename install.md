@@ -185,7 +185,4 @@ sudo service docker restart
 
 
 
-
-
-
 ## 普通安装
