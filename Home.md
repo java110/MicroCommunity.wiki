@@ -11,15 +11,81 @@
 
   1. 中心服务接口
 
-  &nbsp;&nbsp;&nbsp;&nbsp;[接口协议](center)
+  &nbsp;&nbsp;&nbsp;&nbsp;[接口协议](center) &nbsp;&nbsp; [配置文档](center_config)
 
-  &nbsp;&nbsp;&nbsp;&nbsp;[配置文档](center_config)
+  订单相关sql：
+  ```
+    -- 订单表
+    select a.* from c_orders a ;
+    -- 订单属性表
+    select a.* from c_orders_attrs a;
+    -- 业务表
+    select a.* from c_business a;
+    -- 业务属性表
+    select a.* from c_business_attrs a;
+    -- 订单类型表
+    select a.* from c_order_type a;
+    -- 业务类型表
+    select a.* from c_business_type a;
+  ```
+  服务配置相关sql：
+  ```
+  -- 外部应用表
+  select a.* from c_app a ;
+  -- 服务提供表
+  select a.* from c_service a;
+  -- 外部应用 和 服务关联表
+  select a.* from c_route a;
+  -- 查询类 服务实现表
+  select a.* from c_service_sql a;
+  ```
+
+  公共配置sql：
+  ```
+    -- 数据映射表
+    select a.* from c_mapping a;
+    -- 规格表
+    select a.* from spec a;
+    -- 状态表
+    select a.* from c_status a;
+  ```
+
 
   2. 用户服务接口
 
-  &nbsp;&nbsp;&nbsp;&nbsp;[接口协议](user)
+  &nbsp;&nbsp;&nbsp;&nbsp;[接口协议](user) &nbsp;&nbsp;[测试文档](user_test)
 
-  &nbsp;&nbsp;&nbsp;&nbsp;[测试文档](user_test)
+  用户相关sql：
+  ```
+    -- 用户Business表
+    select a.* from business_user a;
+    -- 用户Business 属性表
+    select a.* from business_user_attr a;
+    -- 用户Business物流地址
+    select a.* from business_user_address a;
+    -- 用户Business标签
+    select a.* from business_user_tag a;
+    -- 用户Business证件 表
+    select a.* from business_user_credentials a;
+    -- 用户表
+    select a.* from u_user a;
+    -- 用户属性表
+    select a.* from u_user_attr a;
+    -- 用户物流地址
+    select a.* from u_user_address a;
+    -- 用户标签
+    select a.* from u_user_tag a;
+    -- 用户证件表
+    select a.* from u_user_credentials a;
+    -- 用户等级
+    select a.* from user_level a;
+    -- 用户位置
+    select a.* from u_location a;
+    -- 用户tag字典表
+    select a.* from tag a;
+    -- 用户标签字典表
+    select a.* from credentials a;
+  ```
 
   3. 商品服务接口
 
