@@ -98,6 +98,124 @@ response|message|1|String|200|返回状态描述|-
  }
  ```
 
+### 下游系统交互说明
+
+与下游系统交互主要分为三个过程，分别为 Business过程，Instance过程，作废过程
+
+1. Business过程指先将数据存放至中间表中（叫做business表），表明是动作 是新增（ADD）还是删除（DEL）。
+
+请求协议为：
+```
+{
+	"orders": {
+		"transactionId": "100000000020180409224736000001",
+		"requestTime": "20180409224736",
+		"orderTypeCd": "订单类型,查询,受理",
+		"dataFlowId": "20020180000001",
+		"businessType": "Q"
+	},
+	"business": {
+		"bId": "12345678",
+		"serviceCode": "querycustinfo",
+		"serviceName": "查询客户",
+		"remark": "备注",
+		"datas": {
+			"params": {
+			}
+		}
+	}
+}
+```
+返回协议为：
+```
+{
+	"transactionId": "100000000020180409224736000001",
+	"responseTime": "20180409224736",
+	"businessType": "B",
+	"bId": "12345678",
+	"orderTypeCd": "",
+	"dataFlowId": "",
+	"serviceCode": "",
+	"response": {
+		"code": "1999",
+		"message": "具体值"
+	}
+}
+```
+
+2. Instance过程指将中间表中的数据根据动作分析增加删除或修改业务表中的数据。
+
+请求协议为：
+
+```
+{
+	"orders": {
+		"transactionId": "100000000020180409224736000001",
+		"requestTime": "20180409224736",
+		"orderTypeCd": "订单类型,查询,受理",
+		"dataFlowId": "20020180000001",
+		"businessType": "I"
+	},
+	"business": {
+		"bId": "12345678",
+		"serviceCode": "save.user.userInfo"
+	}
+}
+```
+返回协议为：
+
+```
+{
+	"transactionId": "100000000020180409224736000001",
+	"responseTime": "20180409224736",
+	"businessType": "I",
+	"bId": "12345678",
+	"orderTypeCd": "",
+	"dataFlowId": "",
+	"serviceCode": "",
+	"response": {
+		"code": "1999",
+		"message": "具体值"
+	}
+}
+```
+
+3. 作废过程指 当某个下游系统失败的情况下，判断是Business过程失败还是Instance过程失败
+如果是Business过程失败，则放弃发送Instance过程直接返回，如果Instance过程失败，则发起作废业务数据过程。
+
+请求协议为：
+
+```
+{
+	"orders": {
+		"transactionId": "100000000020180409224736000001",
+		"requestTime": "20180409224736",
+		"orderTypeCd": "订单类型,查询,受理",
+		"dataFlowId": "20020180000001",
+		"businessType": "DO"
+	},
+	"business": {
+		"bId": "12345678",
+		"serviceCode": "save.user.userInfo"
+	}
+}
+```
+返回协议为：
+```
+{
+	"transactionId": "100000000020180409224736000001",
+	"responseTime": "20180409224736",
+	"businessType": "DO",
+	"bId": "12345678",
+	"orderTypeCd": "",
+	"dataFlowId": "",
+	"serviceCode": "",
+	"response": {
+		"code": "1999",
+		"message": "具体值"
+	}
+}
+```
 
 ### 订单类型说明
 
@@ -282,3 +400,12 @@ resJson = new String(decrypt(reqJson.getBytes("UTF-8"), “私钥”
 1999|未知失败
 1998|系统内部错误
 1997|调用下游系统超时
+
+### 数据格式约定
+
+格式符号|说明
+:-:|:-:
+?|0..1
+* | 0..n
++|1..n
+1|1
