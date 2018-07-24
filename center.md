@@ -1,6 +1,6 @@
 ### 变更历史
 版本|变更内容|变更时间|变更人员
-:-: | :-: | :-: | :-: 
+:-: | :-: | :-: | :-:
 v0.01|初稿|2018-07-24|wuxw
 
 ### 协议说明
@@ -17,15 +17,87 @@ v0.01|初稿|2018-07-24|wuxw
  :-: | :-: | :-: | :-: | :-: | :-: | :-:
 -|orders|1|Object|-|订单节点|-
 orders|appId|1|String|10|系统ID|由中心服务提供
-orders|transactionId|1|String|30|交互流水|appId+'00'+YYYYMMDD+10序列
+orders|transactionId|1|String|30|交互流水|appId+'00'+YYYYMMDD+10位序列
 orders|userId|1|String|30|用户ID|已有用户ID
 orders|orderTypeCd|1|String|4|订单类型|查看订单类型说明
 orders|requestTime|1|String|14|请求时间|YYYYMMDDhhmmss
 orders|remark|1|String|200|备注|备注
 orders|sign|?|String|64|签名|查看加密说明
 orders|attrs|?|Array|-|订单属性|-
-
+attrs|specCd|1|String|12|规格编码|由中心服务提供
+attrs|value|1|String|50|属性值|
+orders|response|1|Object|-|返回结果节点|-
+response|code|1|String|4|返回状态|查看状态说明
+response|message|1|String|200|返回状态描述|-
 3. 业务节点结构
+
+父元素名称|参数名称|约束|类型|长度|描述|取值说明
+ :-: | :-: | :-: | :-: | :-: | :-: | :-:
+ -|business|?|Array|-|业务节点|-
+ business|serviceCode|1|String|50|业务编码|由中心服务提供
+ business|serviceName|1|String|50|业务名称|由中心服务提供
+ business|remark|1|String|200|备注|
+ business|datas|1|Object|-|数据节点|不同的服务下的节点不一样
+ business|attrs|?|Array|-|业务属性|-
+ attrs|specCd|1|String|12|规格编码|由中心服务提供
+ attrs|value|1|String|50|属性值|
+ business|response|1|Object|-|返回结果节点|-
+ response|code|1|String|4|返回状态|查看状态说明
+ response|message|1|String|200|返回状态描述|-
+
+ 4. 报文样例
+
+请求报文：
+ ```
+ {
+   "orders": {
+     "appId": "1234567890",
+     "transactionId": "123456789000201804090123456789",
+     "userId": "1234567890",
+     "orderTypeCd": "Q",
+     "requestTime": "20180409224736",
+     "remark": "备注",
+     "sign": "这个服务是否要求MD5签名",
+     "attrs": [{
+       "specCd": "配置的字段ID",
+       "value": "具体值"
+     }]
+   },
+   "business": [{
+     "serviceCode": "服务编码",
+     "serviceName": "服务编码名称",
+     "remark": "备注",
+     "datas": {
+
+     },
+     "attrs": [{
+       "specCd": "配置的字段ID",
+       "value": "具体值"
+     }]
+   }]
+ }
+ ```
+ 返回报文：
+ ```
+ {
+   "orders": {
+     "transactionId": "123456789000201804090123456789",
+     "responseTime": "20180409224736",
+     "sign": "这个服务是否要求MD5签名",
+     "response": {//这个是centerOrder 返回的状态结果
+       "code": "1999",
+       "message": "具体值"
+     }
+   },
+   "business":[{//这个是相应的业务系统返回的结果，（受理为空，查询时不为空）
+     "response": {
+       "code": "0000",
+       "message": "具体值"
+     }
+   }]
+ }
+ ```
+
 
 ### 订单类型说明
 
