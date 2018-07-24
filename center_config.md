@@ -1,0 +1,74 @@
+### 配置相关表
+
+```
+-- 外部应用表
+select a.* from c_app a ;
+-- 服务提供表
+select a.* from c_service a;
+-- 外部应用 和 服务关联表
+select a.* from c_route a;
+
+-- 查询类 服务实现表
+select a.* from c_service_sql a;
+```
+
+### 外部应用表（c_app）配置
+
+表字段|类型|约束|长度|可空|配置说明
+:-:|:-:|:-:|:-:|:-:|:-:
+id|int|1|-|否|自动增长
+app_id|String|1|10|否|开始于8000418001，新增加1
+name|String|1|50|否|外部应用名称，如 微信小程序
+security_code|String|?|64|是|加密掩码，如123456
+while_list_ip|String|?|200|是|白名单ip 多个之间用;隔开
+black_list_ip|String|?|200|是|黑名单ip 多个之间用;隔开
+remark|String|?|200|是|备注信息
+status_cd|String|1|2|否|数据状态，0在用，1失效
+
+security_code 不为空则sign签名校验，为空则不做校验
+
+while_list_ip 不为空则只有配置了ip才能访问，为空不做校验
+
+black_list_ip 不为空则配置了ip不能访问，为空不做校验
+
+相关insert语句，请参考：
+
+```
+insert into c_app(app_id,`name`,security_code,remark,status_cd)
+values('8000418001','内部测试应用','WEBURFPKIFJUHNCJUEIKMKJUJHULSMNCHDY89KMC','记得删除','0');
+```
+
+
+### 服务提供表（c_service）配置
+
+表字段|类型|约束|长度|可空|配置说明
+:-:|:-:|:-:|:-:|:-:|:-:
+id|int|1|-|否|自动增长
+service_id|String|1|12|否|服务编码ID，开始于1003180001，新增加1
+service_code|String|1|50|否|自定义，命名方式查询类query.+目标系统+.+业务名称 保存类 save.+目标系统+.+业务名称 修改类 modify.+目标系统+.+业务名称 删除类 remove.+目标系统+.+业务名称 例如：query.user.userinfo save.user.adduserinfo
+business_type_cd|String|1|4|否|业务项类型，参考c_business_type表
+name|String|1|50|否|服务名称
+seq|int|1|-|否|顺序 只有同步方式下根据seq从小到大调用接口
+messageQueueName|String|?|50|是|消息队里名称，只有异步时有用
+is_instance|String|1|2|否|是否Instance过程 Y 需要，N不需要
+url|String|?|200|是|目标地址
+method|String|?|50|是|方法 空 为http post LOCAL_SERVICE 为调用本地服务 其他为webservice方式调用
+timeout|int|?|-|是|超时时间，单位为秒
+retry_count|int|?|-|是|重试次数
+provide_app_id|String|1|30|否|服务提供appId
+status_cd|String|1|2|否|数据状态，0在用，1失效
+
+messageQueueName 在异步的情况下使用，为落地方系统kafka topic 如 commentServiceTopic
+
+```
+/**
+ * kafka侦听
+ * Created by wuxw on 2018/4/15.
+ */
+public class CommentServiceKafka extends BaseController {
+
+    @KafkaListener(topics = {"commentServiceTopic"})
+    public void listen(ConsumerRecord<?, ?> record) {
+    }
+}
+```

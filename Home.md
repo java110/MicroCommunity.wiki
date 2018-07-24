@@ -13,7 +13,7 @@
 
   [接口协议](center)
 
-  [测试文档](center_test)
+  [配置文档](center_config)
 
   2) 用户服务接口
 

@@ -102,7 +102,7 @@ response|message|1|String|200|返回状态描述|-
 
 与下游系统交互主要分为三个过程，分别为 Business过程，Instance过程，作废过程
 
-1. Business过程指先将数据存放至中间表中（叫做business表），表明是动作 是新增（ADD）还是删除（DEL）。
+1. Business过程指先将数据存放至中间表中（叫做business表），表明动作 是新增（ADD）还是删除（DEL）。
 
 请求协议为：
 ```
