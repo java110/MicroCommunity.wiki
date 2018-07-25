@@ -95,9 +95,44 @@ v0.01|初稿|2018-07-24|wuxw
 
   3. 商品服务接口
 
-  &nbsp;&nbsp;&nbsp;&nbsp;[接口协议](shop)
+  &nbsp;&nbsp;&nbsp;&nbsp;[接口协议](shop)&nbsp;&nbsp;[测试文档](shop_test)
 
-  &nbsp;&nbsp;&nbsp;&nbsp;[测试文档](shop_test)
+  商品用户相关sql：
+
+  ```
+    -- 商品 Business 表
+    select a.* from business_shop a;
+    -- 商品属性 Business 表
+    select a.* from business_shop_attr a;
+    -- 商品目录 Business 表
+    select a.* from business_shop_catalog a;
+    -- 商店照片 Business表
+    select a.* from business_shop_photo a ;
+    -- 商品属性 离散值 Business表
+    select a.* from business_shop_attr_param a;
+    -- 商品优惠 Business表
+    select a.* from business_shop_preferential a ;
+    -- 商品描述 Business表
+    select a.* from business_shop_desc a ;
+    -- 商品表
+    select a.* from s_shop a;
+    -- 商品属性表
+    select a.* from s_shop_attr a;
+    -- 商品属性 离散值表，例如 手机颜色 黑 白 红
+    select a.* from s_shop_attr_param a;
+    -- 商品优惠表
+    select a.* from s_shop_preferential a;
+    -- 商品描述
+    select a.* from s_shop_desc a;
+    -- 商品照片
+    select a.* from s_shop_photo a;
+    -- 商品目录
+    select a.* from s_shop_catalog a ;
+    -- 商品购买记录
+    select a.* from s_buy_shop a ;
+    -- 商品购买属性
+    select a.* from s_buy_shop_attr a;
+  ```
 
   4. 商户服务接口
 
