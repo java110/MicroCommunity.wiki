@@ -28,7 +28,7 @@ businessShop|shopCount|1|int|-|商品库存数量|-
 businessShop|startDate|1|String|-|开始时间|格式为YYYY-MM-DD hh:mm:ss 例如：2018-07-07 11:04:00
 businessShop|endDate|1|String|-|结束时间|格式为YYYY-MM-DD hh:mm:ss 例如：2018-07-07 11:04:00
 
-详细报文[协议报文](#保存商品信息请求报文格式：)
+详细报文[协议报文](#保存商品信息请求报文格式)
 
 ##### 保存商品属性信息
 serviceCode 为 save.shop.info 保存商品属性
@@ -41,7 +41,7 @@ businessShopAttr|attrId|1|String|30|属性id|新增时传-1
 businessShopAttr|specCd|1|String|12|属性编码|商品服务提供
 businessShopAttr|value|1|String|50|属性值|-
 
-详细报文[协议报文](#保存商品信息请求报文格式：)
+详细报文[协议报文](#保存商品信息请求报文格式)
 
 ##### 保存商品照片
 serviceCode 为 save.shop.info 保存商品照片
@@ -54,7 +54,7 @@ businessShopPhoto|shopPhotoId|1|String|30|商品照片ID|新增时传-1
 businessShopPhoto|shopPhotoTypeCd|1|String|商品照片类型|商品照片类型,L logo O 其他照片
 businessShopPhoto|photo|1|String|照片|照片路径，或照片名称
 
-详细报文[协议报文](#保存商品信息请求报文格式：)
+详细报文[协议报文](#保存商品信息请求报文格式)
 
 ##### 保存商品属性离散值
 serviceCode 为 save.shop.info 保存商品属性离散值
@@ -67,7 +67,7 @@ businessShopAttrParam|attrParamId|1|String|30|离散值ID|新增时传-1
 businessShopAttrParam|specCd|1|String|12|编码|-
 businessShopAttrParam|param|1|String|50|参数值|-
 
-详细报文[协议报文](#保存商品信息请求报文格式：)
+详细报文[协议报文](#保存商品信息请求报文格式)
 
 ##### 保存商品优惠
 serviceCode 为 save.shop.info 保存商品优惠
@@ -83,7 +83,7 @@ businessShopPreferential|showOriginalPrice|1|String|2|是否显示原价|是否�
 businessShopPreferential|preferentialStartDate|1|String|-|优惠开始时间|格式为YYYY-MM-DD hh:mm:ss 例如：2018-07-07 11:04:00
 businessShopPreferential|preferentialEndDate|1|String|-|优惠结束时间|格式为YYYY-MM-DD hh:mm:ss 例如：2018-07-07 11:04:00
 
-详细报文[协议报文](#保存商品信息请求报文格式：)
+详细报文[协议报文](#保存商品信息请求报文格式)
 
 ##### 保存商品描述
 serviceCode 为 save.shop.info 保存商品描述
@@ -160,6 +160,112 @@ businessShopDesc|shopDescribe|1|String|-|商品描述|-
          "shopId":"-1",
          "shopDescribe":""
        }
+     },
+     "attrs": [{
+       "specCd": "配置的字段ID",
+       "value": "具体值"
+     }]
+   }]
+ }
+ ```
+
+ ##### 保存商品目录
+ serviceCode 为 save.shop.catalog 保存商品目录
+
+ 父元素名称|参数名称|约束|类型|长度|描述|取值说明
+  :-: | :-: | :-: | :-: | :-: | :-: | :-:
+  datas|businessShopCatalog|1|Object|-|商品目录|-
+businessShopCatalog|catalogId|1|String|30|目录ID|新增时传-1
+businessShopCatalog|storeId|1|String|30|商户ID|对应商户ID
+businessShopCatalog|name|1|String|100|目录名称|-
+businessShopCatalog|level|1|String|2|目录级别|-
+businessShopCatalog|parentCatalogId|1|String|30|父目录ID|如果一级目录传-1
+
+###### 保存商品目录请求报文格式：
+ ```
+ {
+   "orders": {
+     "appId": "外系统ID，分配得到",
+     "transactionId": "100000000020180409224736000001",
+     "userId": "用户ID",
+     "orderTypeCd": "订单类型,查询,受理",
+     "requestTime": "20180409224736",
+     "remark": "备注",
+     "sign": "这个服务是否要求MD5签名",
+     "attrs": [{
+       "specCd": "配置的字段ID",
+       "value": "具体值"
+     }]
+   },
+   "business": [{
+     "serviceCode": "save.shop.catalog",
+     "serviceName": "保存商品目录",
+     "remark": "备注",
+     "datas": {
+       "businessShopCatalog":{
+         "catalogId":"-1",
+         "storeId":"123",
+         "name":"盖浇饭",
+         "level":"1",
+         "parentCatalogId":"-1"
+       }
+     },
+     "attrs": [{
+       "specCd": "配置的字段ID",
+       "value": "具体值"
+     }]
+   }]
+ }
+ ```
+
+ ##### 购买商品
+
+ serviceCode 为 buy.shop.info 购买商品信息
+
+ 父元素名称|参数名称|约束|类型|长度|描述|取值说明
+  :-: | :-: | :-: | :-: | :-: | :-: | :-:
+  datas|businessBuyShop|1|Object|-|购买商品|-
+businessBuyShop|shopId|1|String|30|商品ID|填写已有商品ID
+businessBuyShop|buyId|1|String|30|购买ID|传-1
+businessBuyShop|buyCount|1|int|-|商品数量|-
+datas|businessBuyShopAttr|?|Object|-|购买商品属性|-
+businessBuyShopAttr|buyId|1|String|30|购买ID|传-1
+businessBuyShopAttr|attrId|1|String|30|属性id|新增时传-1
+businessBuyShopAttr|specCd|1|String|12|属性编码|商品服务提供
+businessBuyShopAttr|value|1|String|50|属性值|-
+
+###### 购买商品请求报文格式：
+ ```
+ {
+   "orders": {
+     "appId": "外系统ID，分配得到",
+     "transactionId": "100000000020180409224736000001",
+     "userId": "用户ID",
+     "orderTypeCd": "订单类型,查询,受理",
+     "requestTime": "20180409224736",
+     "remark": "备注",
+     "sign": "这个服务是否要求MD5签名",
+     "attrs": [{
+       "specCd": "配置的字段ID",
+       "value": "具体值"
+     }]
+   },
+   "business": [{
+     "serviceCode": "buy.shop.info",
+     "serviceName": "购买",
+     "remark": "备注",
+     "datas": {
+       "businessBuyShop": {
+         "shopId": "123",
+         "buyId": "-1",
+         "buyCount":"10"
+       },
+       "businessBuyShopAttr": [{
+         "buyId": "-1",
+         "attrId":"-1",
+         "specCd":"1001",
+         "value":"01"
+       }]
      },
      "attrs": [{
        "specCd": "配置的字段ID",
