@@ -4,6 +4,34 @@
 :-: | :-: | :-: | :-:
 v0.01|初稿|2018-07-24|wuxw
 
+### 目录
+
+1. [首页](home)
+2. [安装部署](install)
+3. [中心服务接口协议](center)
+4. [中心服务配置文档](center_config)
+5. [用户服务接口协议](user)
+6. [用户服务接口测试文档](user_test)
+7. [商品服务接口协议](shop)
+8. [商品服务接口测试文档](shop_test)
+9. [商户服务接口协议](store)
+10. [商户服务接口测试文档](store_test)
+11. [评论服务接口协议](comment)
+12. [评论服务接口测试文档](comment_test)
+13. [编码生成服务接口协议](code)
+14. [编码生成服务接口测试文档](code_test)
+
+### 本页内容
+
+1. [中心服务sql](#中心服务sql)
+2. [用户服务sql](#用户服务sql)
+3. [商品服务sql](#商品服务sql)
+4. [商户服务sql](#商户服务sql)
+5. [评论服务sql](#评论服务sql)
+6. [编码生成服务sql](#编码生成服务sql)
+6. [配置说明](#配置说明)
+6. [二次开发](#二次开发)
+
 ### 简介
   微小区服务文档由java110团队编写，主要包括：安装教程，接口协议，配置说明和二次开发等
 
@@ -13,13 +41,11 @@ v0.01|初稿|2018-07-24|wuxw
 
   &nbsp;&nbsp;[安装部署](install)
 
-### 接口协议
+### 维护sql
 
-  1. 中心服务接口
+  ##### 中心服务sql
 
-  &nbsp;&nbsp;&nbsp;&nbsp;[接口协议](center) &nbsp;&nbsp; [配置文档](center_config)
-
-  订单相关sql：
+  1. 订单相关sql：
   ```
     -- 订单表
     select a.* from c_orders a ;
@@ -34,7 +60,7 @@ v0.01|初稿|2018-07-24|wuxw
     -- 业务类型表
     select a.* from c_business_type a;
   ```
-  服务配置相关sql：
+  2. 服务配置相关sql：
   ```
   -- 外部应用表
   select a.* from c_app a ;
@@ -46,7 +72,7 @@ v0.01|初稿|2018-07-24|wuxw
   select a.* from c_service_sql a;
   ```
 
-  公共配置sql：
+  3. 公共配置sql：
   ```
     -- 数据映射表
     select a.* from c_mapping a;
@@ -57,11 +83,8 @@ v0.01|初稿|2018-07-24|wuxw
   ```
 
 
-  2. 用户服务接口
+  ##### 用户服务sql
 
-  &nbsp;&nbsp;&nbsp;&nbsp;[接口协议](user) &nbsp;&nbsp;[测试文档](user_test)
-
-  用户相关sql：
   ```
     -- 用户Business表
     select a.* from business_user a;
@@ -93,11 +116,7 @@ v0.01|初稿|2018-07-24|wuxw
     select a.* from credentials a;
   ```
 
-  3. 商品服务接口
-
-  &nbsp;&nbsp;&nbsp;&nbsp;[接口协议](shop)&nbsp;&nbsp;[测试文档](shop_test)
-
-  商品用户相关sql：
+  #####  商品服务sql
 
   ```
     -- 商品 Business 表
@@ -134,23 +153,23 @@ v0.01|初稿|2018-07-24|wuxw
     select a.* from s_buy_shop_attr a;
   ```
 
-  4. 商户服务接口
+  ##### 商户服务sql
+  ```
 
-  &nbsp;&nbsp;&nbsp;&nbsp;[接口协议](store)
+  ```
 
-  &nbsp;&nbsp;&nbsp;&nbsp;[测试文档](store_test)
+  ##### 评论服务sql
 
-  5. 评论服务接口
+  ```
 
-  &nbsp;&nbsp;&nbsp;&nbsp;[接口协议](comment)
+  ```
 
-  &nbsp;&nbsp;&nbsp;&nbsp;[测试文档](comment_test)
+  ##### 编码生成服务sql
 
-  6. 编码生成服务接口
+  ```
 
-  &nbsp;&nbsp;&nbsp;&nbsp;[接口协议](code)
+  ```
 
-  &nbsp;&nbsp;&nbsp;&nbsp;[测试文档](code_test)
 
 ### 配置说明
 
