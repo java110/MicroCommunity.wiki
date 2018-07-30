@@ -189,6 +189,15 @@ v0.01|初稿|2018-07-24|wuxw
     select a.* from c_comment_score a ;
   ```
 
+  ##### 日志相关sql
+
+  ```
+  -- 交互日志记录表
+  SELECT * FROM l_transaction_log a ;
+  -- 交互日志报文记录表
+  SELECT * FROM l_transaction_log_message a ;
+  ```
+
 
 ### 配置说明
 
