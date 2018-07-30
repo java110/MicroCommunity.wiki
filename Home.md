@@ -155,13 +155,39 @@ v0.01|初稿|2018-07-24|wuxw
 
   ##### 商户服务sql
   ```
-
+    -- 商户 Business 表
+    select a.* from business_store a;
+    -- 商户 属性 Business 表
+    select a.* from business_store_attr a;
+    -- 商户照片 Business表
+    select a.* from business_store_photo a ;
+    -- 商户证件 Business表
+    select a.* from business_store_cerdentials a ;
+    -- 商户表
+    select a.* from s_store a ;
+    -- 商户属性表
+    select a.* from s_store_attr a ;
+    -- 商户照片表
+    select a.* from s_store_photo a ;
+    -- 商户证件表
+    select a.* from s_store_cerdentials a ;
+    -- 商户种类
+    select a.* from store_type a ;
   ```
 
   ##### 评论服务sql
 
   ```
-
+    -- 评论表
+    select  a.* from c_comment a;
+    -- 评论子表
+    select a.* from c_sub_comment a;
+    -- 评论属性表
+    select a.* from c_sub_comment_attr a ;
+    -- 评论照片表
+    select  a.* from c_sub_comment_photo a;
+    -- 评论分数表
+    select a.* from c_comment_score a ;
   ```
 
   ##### 编码生成服务sql
