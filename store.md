@@ -20,6 +20,10 @@ v0.01|初稿|2018-07-29|wuxw
 13. [删除商户照片信息](#删除商户照片信息)
 14. [删除商户证件信息](#删除商户证件信息)
 15. [删除商户信息请求报文格式](#删除商户信息请求报文格式)
+16. [商户成员加入](#商户成员加入)
+17. [商户成员加入请求报文格式](#商户成员加入请求报文格式)
+18. [商户成员退出](#商户成员退出)
+19. [商户成员退出请求报文格式](#商户成员退出请求报文格式)
 
 ### 商户协议
 
@@ -357,6 +361,96 @@ serviceCode 为 delete.store.info 删除商户信息
         "storeCerdentialsId":"123123",
         "storeId": "123456"
       }]
+    },
+    "attrs": [{
+      "specCd": "配置的字段ID",
+      "value": "具体值"
+    }]
+  }]
+}
+```
+
+#### 商户成员加入
+serviceCode 为 member.joined.store 成员加入
+
+父元素名称|参数名称|约束|类型|长度|描述|取值说明
+ :-: | :-: | :-: | :-: | :-: | :-: | :-:
+ datas|businessMemberStore|1|Object|-|成员加入节点信息|-
+ businessMemberStore|memberStoreId|1|String|30|id|传-1
+businessMemberStore|storeId|1|String|30|商户ID|已有商户ID
+businessMemberStore|memberId|1|String|30|成员商户ID|已有商户ID
+
+
+#####  商户成员加入请求报文格式
+
+```
+{
+  "orders": {
+    "appId": "外系统ID，分配得到",
+    "transactionId": "100000000020180409224736000001",
+    "userId": "用户ID",
+    "orderTypeCd": "订单类型,查询,受理",
+    "requestTime": "20180409224736",
+    "remark": "备注",
+    "sign": "这个服务是否要求MD5签名",
+    "attrs": [{
+      "specCd": "配置的字段ID",
+      "value": "具体值"
+    }]
+  },
+  "business": [{
+    "serviceCode": "member.joined.store",
+    "serviceName": "商户成员加入",
+    "remark": "备注",
+    "datas": {
+      "businessMemberStore": {
+        "memberStoreId": "-1",
+        "storeId": "1234",
+        "memberId": "45677",
+      }
+    },
+    "attrs": [{
+      "specCd": "配置的字段ID",
+      "value": "具体值"
+    }]
+  }]
+}
+```
+
+#### 商户成员退出
+serviceCode 为 member.quit.store 成员加入
+
+父元素名称|参数名称|约束|类型|长度|描述|取值说明
+ :-: | :-: | :-: | :-: | :-: | :-: | :-:
+ datas|businessMemberStore|1|Object|-|成员加入节点信息|-
+ businessMemberStore|memberStoreId|1|String|30|id|已有成员关系ID
+
+
+#####  商户成员退出请求报文格式
+
+```
+{
+  "orders": {
+    "appId": "外系统ID，分配得到",
+    "transactionId": "100000000020180409224736000001",
+    "userId": "用户ID",
+    "orderTypeCd": "订单类型,查询,受理",
+    "requestTime": "20180409224736",
+    "remark": "备注",
+    "sign": "这个服务是否要求MD5签名",
+    "attrs": [{
+      "specCd": "配置的字段ID",
+      "value": "具体值"
+    }]
+  },
+  "business": [{
+    "serviceCode": "member.quit.store",
+    "serviceName": "商户成员加入",
+    "remark": "备注",
+    "datas": {
+      "businessMemberStore": {
+        "memberStoreId": "123"
+      }
     },
     "attrs": [{
       "specCd": "配置的字段ID",
