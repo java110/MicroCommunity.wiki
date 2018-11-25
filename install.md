@@ -83,6 +83,13 @@ docker logs -f kafka_test
 
 5. 编译代码
 
+配置hosts
+dev.java110.com
+dev.redis.java110.com
+dev.zk.java110.com
+dev.db.java110.com
+dev.kafka.java110.com
+
 修改 MicroCommunity/XXService/src/main/resources 下的application-dev(开发环境) application-prod(生产环境) application-test(测试环境) 中的数据库地址 kafka地址 zookeeper地址 redis地址等
 
 XXService 代表 CenterService，CodeService，CommentService，ConsoleService，ShopService,StoreService,UserService 等
