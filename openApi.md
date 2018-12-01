@@ -61,7 +61,7 @@ responseTime|?|String|16|时间|请求返回的时间
 ### 用户登录
 
 #### 请求地址
-http://api.java110.com:8008/api/user.service.login?userCode=admin
+http://api.java110.com:8008/api/user.service.login
 
 #### 请求方式
 POST
