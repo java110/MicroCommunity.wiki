@@ -3,7 +3,7 @@
 1. [首页](home)
 2. [安装部署](install)
 3. [字典规格说明](dictionary)
-4. [订单服务接口协议](center)
+4. [订单服务接口协议](order)
 5. [订单服务配置文档](center_config)
 6. [用户服务接口协议](user)
 7. [用户服务接口测试文档](user_test)
