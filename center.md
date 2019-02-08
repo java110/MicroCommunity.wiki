@@ -2,6 +2,7 @@
 版本|变更内容|变更时间|变更人员
 :-: | :-: | :-: | :-:
 v0.01|初稿|2018-07-24|wuxw
+v0.01|修改交互协议|2019-02-08|wuxw
 
 ### 本页内容
 
@@ -21,23 +22,39 @@ v0.01|初稿|2018-07-24|wuxw
 -|business|1|Array|-|业务节点|-
 
 2. 订单节点结构
+2.1 请求header信息
 
+参数名称|约束|类型|长度|描述|取值说明
+ :-: | :-: | :-: | :-: | :-: | :-:
+appId|1|String|10|系统ID|由中心服务提供
+transactionId|1|String|30|交互流水|appId+'00'+YYYYMMDD+10位序列
+userId|1|String|30|用户ID|已有用户ID
+requestTime|1|String|14|请求时间|YYYYMMDDhhmmss
+
+2.2 请求body信息
 父元素名称|参数名称|约束|类型|长度|描述|取值说明
  :-: | :-: | :-: | :-: | :-: | :-: | :-:
 -|orders|1|Object|-|订单节点|-
-orders|appId|1|String|10|系统ID|由中心服务提供
-orders|transactionId|1|String|30|交互流水|appId+'00'+YYYYMMDD+10位序列
-orders|userId|1|String|30|用户ID|已有用户ID
 orders|orderTypeCd|1|String|4|订单类型|查看订单类型说明
-orders|requestTime|1|String|14|请求时间|YYYYMMDDhhmmss
 orders|remark|1|String|200|备注|备注
-orders|sign|?|String|64|签名|查看加密说明
 orders|attrs|?|Array|-|订单属性|-
 attrs|specCd|1|String|12|规格编码|由中心服务提供
 attrs|value|1|String|50|属性值|
-orders|response|1|Object|-|返回结果节点|-
-response|code|1|String|4|返回状态|查看状态说明
-response|message|1|String|200|返回状态描述|-
+
+2.3 返回header信息
+
+http返回状态为200 表示成功 其他为失败
+
+参数名称|约束|类型|长度|描述|取值说明
+ :-: | :-: | :-: | :-: | :-: | :-:
+transactionId|1|String|30|交互流水|appId+'00'+YYYYMMDD+10位序列
+responseTime|1|String|14|返回时间|YYYYMMDDhhmmss
+
+2.4 返回body 信息
+
+表示为成功描述，或失败原因描述
+
+
 3. 业务节点结构
 
 父元素名称|参数名称|约束|类型|长度|描述|取值说明
