@@ -129,16 +129,14 @@ http body:
 		"requestTime": "20180409224736",
 		"orderTypeCd": "订单类型,查询,受理",
 		"dataFlowId": "20020180000001",
-		"businessType": "Q"
+		"businessType": "B"
 	},
 	"business": {
 		"bId": "12345678",
-		"serviceCode": "querycustinfo",
-		"serviceName": "查询客户",
+		"businessTypeCd": "100100030001",
 		"remark": "备注",
 		"datas": {
-			"params": {
-			}
+			
 		}
 	}
 }
@@ -152,7 +150,7 @@ http body:
 	"bId": "12345678",
 	"orderTypeCd": "",
 	"dataFlowId": "",
-	"serviceCode": "",
+	"businessTypeCd": "100100030001",
 	"response": {
 		"code": "1999",
 		"message": "具体值"
@@ -175,7 +173,7 @@ http body:
 	},
 	"business": {
 		"bId": "12345678",
-		"serviceCode": "save.user.userInfo"
+		"businessTypeCd": "100100030001"
 	}
 }
 ```
@@ -189,7 +187,7 @@ http body:
 	"bId": "12345678",
 	"orderTypeCd": "",
 	"dataFlowId": "",
-	"serviceCode": "",
+	"businessTypeCd": "100100030001",
 	"response": {
 		"code": "1999",
 		"message": "具体值"
@@ -213,7 +211,7 @@ http body:
 	},
 	"business": {
 		"bId": "12345678",
-		"serviceCode": "save.user.userInfo"
+		"businessTypeCd": "100100030001"
 	}
 }
 ```
@@ -226,7 +224,7 @@ http body:
 	"bId": "12345678",
 	"orderTypeCd": "",
 	"dataFlowId": "",
-	"serviceCode": "",
+	"businessTypeCd": "100100030001",
 	"response": {
 		"code": "1999",
 		"message": "具体值"
