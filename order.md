@@ -27,10 +27,10 @@ v0.01|修改交互协议|2019-02-08|wuxw
 
 参数名称|约束|类型|长度|描述|取值说明
  :-: | :-: | :-: | :-: | :-: | :-:
-appId|1|String|10|系统ID|由中心服务提供
-transactionId|1|String|30|交互流水|appId+'00'+YYYYMMDD+10位序列
-userId|1|String|30|用户ID|已有用户ID
-requestTime|1|String|14|请求时间|YYYYMMDDhhmmss
+app_id|1|String|10|系统ID|由中心服务提供
+transaction_id|1|String|30|交互流水|appId+'00'+YYYYMMDD+10位序列
+user_id|1|String|30|用户ID|已有用户ID
+req_time|1|String|14|请求时间|YYYYMMDDhhmmss
 
 2.2 请求body信息
 
@@ -49,8 +49,8 @@ http返回状态为200 表示成功 其他为失败
 
 参数名称|约束|类型|长度|描述|取值说明
  :-: | :-: | :-: | :-: | :-: | :-:
-transactionId|1|String|30|交互流水|appId+'00'+YYYYMMDD+10位序列
-responseTime|1|String|14|返回时间|YYYYMMDDhhmmss
+transaction_id|1|String|30|交互流水|appId+'00'+YYYYMMDD+10位序列
+res_time|1|String|14|返回时间|YYYYMMDDhhmmss
 
 2.4 返回body 信息
 
