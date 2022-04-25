@@ -3,5 +3,5 @@ HC community management system is a set of saas property management system, incl
 
 ## Commercial process
 
-1. [Add Community And Property](addCommunityAndProperty.md)
-2. [Staff org and privilege](staffOrgAndPrivilege.md)
+1. [Add Community And Property](addCommunityAndProperty)
+2. [Staff org and privilege](staffOrgAndPrivilege)
