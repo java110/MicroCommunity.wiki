@@ -1,7 +1,7 @@
 ### 目录
 
 1. [Add Community And Property](addCommunityAndProperty)
-2. [安装部署](install)
+2. [Staff org and privilege](staffOrgAndPrivilege)
 3. [字典规格说明](dictionary)
 4. [订单服务接口协议](order)
 5. [订单服务配置文档](center_config)
