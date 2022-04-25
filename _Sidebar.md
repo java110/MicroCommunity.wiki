@@ -1,6 +1,6 @@
 ### 目录
 
-1. [首页](home)
+1. [Add Community And Property](addCommunityAndProperty)
 2. [安装部署](install)
 3. [字典规格说明](dictionary)
 4. [订单服务接口协议](order)
