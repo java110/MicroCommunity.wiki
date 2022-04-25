@@ -1,3 +1,7 @@
-The HC community property management system is an open source free commercial project initiated by the java110 team in April 2017.
-The source code of the property management system, property version APP, owner version APP, and IoT system has been completely open sourced, and dozens of commercial projects have been completed, and the market feedback is good.
-Interested parties are welcome to vigorously promote the use and function expansion.
+## Introduction
+HC community management system is a set of saas property management system, including real estate, owners, fees (payment can be made online), repair application (repair can be reported online), complaints and suggestions, procurement, inspection, parking, gates, gates, monitoring , workflow, questionnaires, and announcements.
+
+## Commercial process
+
+1. [Add Community And Property](addCommunityAndProperty.md)
+2. [Staff org and privilege](staffOrgAndPrivilege.md)
